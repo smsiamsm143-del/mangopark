@@ -5,6 +5,7 @@ import Image from 'next/image';
 import Head from 'next/head';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
+import { WHATSAPP_PHONE_NUMBER } from '@/lib/constants';
 
 const ReviewsPage = () => {
   const [selectedReview, setSelectedReview] = useState(null);
@@ -51,9 +52,8 @@ const ReviewsPage = () => {
   };
 
   const handleWhatsAppClick = () => {
-    const phoneNumber = '8801324115617';
     const message = 'Hello! I would like to share my experience with Mango Park products.';
-    const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+    const whatsappUrl = `https://wa.me/${WHATSAPP_PHONE_NUMBER}?text=${encodeURIComponent(message)}`;
     window.open(whatsappUrl, '_blank');
   };
 

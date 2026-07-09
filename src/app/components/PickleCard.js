@@ -2,18 +2,13 @@
 
 import React, { useState } from 'react';
 import Image from 'next/image';
+import { useCart } from '@/lib/cart/CartContext';
+import { formatTaka } from '@/lib/format';
+import ProductBadges from './ProductBadges';
 
-const PickleCard = () => {
+const PickleCard = ({ products = [] }) => {
   const [activeCard, setActiveCard] = useState(null);
-
-  // Pickle data - add new pickles here with their image names
-  const pickles = [
-    { name: 'আমের ঘাটি আচার', image: '/pickle/amer-ghati-achar.png' },
-    { name: 'আমের ঝিরি আচার', image: '/pickle/amer-jhiri.png' },
-    { name: 'টক মিষ্টি ঝিরি আচার', image: '/pickle/tok-misti-jhiri.png' },
-    { name: 'আম পিয়াজি আচার', image: '/pickle/am-piyaji.png' },
-    { name: 'টক মিষ্টি আম পিয়াজী আচার', image: '/pickle/tok-mishti-aam-piyaji-achar.png' }
-  ];
+  const { addItem } = useCart();
 
   const handleCardTouch = (cardIndex) => {
     setActiveCard(activeCard === cardIndex ? null : cardIndex);
@@ -31,20 +26,20 @@ const PickleCard = () => {
             </div>
             <div className="w-12 h-1 bg-gradient-to-r from-orange-500 to-red-400 rounded-full"></div>
           </div>
-          
+
           <h2 className="text-3xl md:text-5xl font-bold text-gray-800 mb-4">
             আমাদের আচারসমূহ
           </h2>
           <p className="text-lg md:text-xl text-gray-600 max-w-2xl mx-auto leading-relaxed">
-            ঐতিহ্যবাহী স্বাদের খাঁটি আচার, প্রাকৃতিক উপাদান দিয়ে তৈরি, আচারগুলা ঘরোয়া পদ্ধতিতে তৈরি করা হয় 
+            ঐতিহ্যবাহী স্বাদের খাঁটি আচার, প্রাকৃতিক উপাদান দিয়ে তৈরি, আচারগুলা ঘরোয়া পদ্ধতিতে তৈরি করা হয়
           </p>
         </div>
 
         {/* Pickle Cards Grid */}
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 md:gap-6 lg:gap-8 max-w-7xl mx-auto">
-          {pickles.map((pickle, index) => (
+          {products.map((pickle, index) => (
             <div
-              key={index}
+              key={pickle.id}
               className={`group relative bg-white rounded-2xl md:rounded-3xl shadow-lg transition-all duration-500 ease-out overflow-hidden cursor-pointer
                 ${activeCard === index ? 'scale-105 shadow-2xl' : 'hover:scale-105 hover:shadow-2xl'}
                 md:hover:scale-105 active:scale-95`}
@@ -54,21 +49,21 @@ const PickleCard = () => {
               {/* Card Background Gradient */}
               <div className={`absolute inset-0 bg-gradient-to-br from-red-100 via-orange-50 to-yellow-100 transition-opacity duration-500
                 ${activeCard === index ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'}`}></div>
-              
+
               {/* Image Container */}
               <div className="relative aspect-square overflow-hidden rounded-t-2xl md:rounded-t-3xl">
                 <div className={`absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent z-10 transition-opacity duration-500
                   ${activeCard === index ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'}`}></div>
-                
+
                 <Image
-                  src={pickle.image}
-                  alt={pickle.name}
+                  src={pickle.imageUrl}
+                  alt={pickle.nameBn}
                   fill
                   className={`object-cover transition-transform duration-700 ease-out
                     ${activeCard === index ? 'scale-110' : 'group-hover:scale-110'}`}
                   sizes="(max-width: 768px) 50vw, (max-width: 1024px) 33vw, (max-width: 1280px) 25vw, 20vw"
                 />
-                
+
                 {/* Floating Icon */}
                 <div className={`absolute top-3 right-3 w-8 h-8 md:w-10 md:h-10 bg-white/90 backdrop-blur-sm rounded-full flex items-center justify-center transition-all duration-500 delay-100 z-20
                   ${activeCard === index ? 'translate-y-0 opacity-100' : 'translate-y-2 opacity-0 group-hover:translate-y-0 group-hover:opacity-100'}`}>
@@ -80,18 +75,34 @@ const PickleCard = () => {
               <div className="relative p-4 md:p-6 z-20">
                 <h3 className={`text-sm md:text-base lg:text-lg font-bold text-gray-800 text-center leading-tight transition-colors duration-300 min-h-[2.5rem] md:min-h-[3rem] flex items-center justify-center
                   ${activeCard === index ? 'text-red-700' : 'group-hover:text-red-700'}`}>
-                  {pickle.name}
+                  {pickle.nameBn}
                 </h3>
-                
+
+                <p className="text-center text-red-600 font-semibold mt-1">
+                  {formatTaka(pickle.priceCents)} / {pickle.unitLabel}
+                </p>
+
+                <ProductBadges product={pickle} />
+
                 {/* Decorative underline */}
                 <div className={`h-0.5 bg-gradient-to-r from-red-400 to-orange-500 mx-auto mt-2 transition-all duration-500 delay-200
                   ${activeCard === index ? 'w-12' : 'w-0 group-hover:w-12'}`}></div>
+
+                <button
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    addItem(pickle, pickle.minOrderQty || 1);
+                  }}
+                  className="mt-3 w-full bg-red-600 hover:bg-red-700 active:scale-95 text-white text-sm font-semibold py-2.5 rounded-xl transition-all duration-200"
+                >
+                  কার্টে যোগ করুন
+                </button>
               </div>
 
               {/* Hover Overlay Effect */}
               <div className={`absolute inset-0 border-2 rounded-2xl md:rounded-3xl transition-all duration-500
                 ${activeCard === index ? 'border-red-300' : 'border-transparent group-hover:border-red-300'}`}></div>
-              
+
               {/* Subtle shine effect */}
               <div className={`absolute -top-2 -left-2 w-4 h-4 bg-white/40 rounded-full blur-sm transition-opacity duration-500
                 ${activeCard === index ? 'opacity-100 animate-ping' : 'opacity-0 group-hover:opacity-100 group-hover:animate-ping'}`}></div>
@@ -118,18 +129,18 @@ const PickleCard = () => {
           0%, 100% { transform: translateY(0px); }
           50% { transform: translateY(-10px); }
         }
-        
+
         .group:hover .floating-icon {
           animation: float 2s ease-in-out infinite;
         }
-        
+
         /* Touch-specific styles */
         @media (hover: none) and (pointer: coarse) {
           .group {
             -webkit-tap-highlight-color: transparent;
           }
         }
-        
+
         @media (max-width: 768px) {
           .group:active {
             transform: scale(0.95);

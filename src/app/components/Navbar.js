@@ -2,10 +2,13 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
+import { WHATSAPP_PHONE_NUMBER } from '@/lib/constants';
+import { useCart } from '@/lib/cart/CartContext';
 
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isProductsOpen, setIsProductsOpen] = useState(false);
+  const { itemCount } = useCart();
 
   // Close menu when clicking outside
   useEffect(() => {
@@ -35,14 +38,13 @@ const Navbar = () => {
   };
 
   const handleWhatsAppClick = () => {
-    const phoneNumber = '8801324115617'; // WhatsApp number from the business card
     const message = 'Hello! I would like to know more about Mango Park products.';
-    const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+    const whatsappUrl = `https://wa.me/${WHATSAPP_PHONE_NUMBER}?text=${encodeURIComponent(message)}`;
     window.open(whatsappUrl, '_blank');
   };
 
   const handleCallClick = () => {
-    window.location.href = 'tel:+8801324115617';
+    window.location.href = `tel:+${WHATSAPP_PHONE_NUMBER}`;
   };
 
   return (
@@ -184,6 +186,22 @@ const Navbar = () => {
 
           {/* Contact Icons (Right) */}
           <div className="flex items-center space-x-3">
+            {/* Cart Button */}
+            <Link
+              href="/cart"
+              className="relative p-2 text-gray-600 hover:text-orange-600 hover:bg-orange-50 rounded-full transition-all duration-200"
+              title="কার্ট"
+            >
+              <svg className="w-5 h-5 md:w-6 md:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+              </svg>
+              {itemCount > 0 && (
+                <span className="absolute top-0 right-0 bg-orange-600 text-white text-[10px] font-bold rounded-full w-4 h-4 flex items-center justify-center">
+                  {itemCount > 9 ? '9+' : itemCount}
+                </span>
+              )}
+            </Link>
+
             {/* Phone Button */}
             <button
               onClick={handleCallClick}

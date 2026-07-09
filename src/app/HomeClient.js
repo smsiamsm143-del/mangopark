@@ -1,6 +1,5 @@
 'use client';
 
-import { useState } from 'react';
 import Navbar from './components/Navbar';
 import Carousel from './components/Carousel';
 import MangoCard from './components/MangoCard';
@@ -11,7 +10,7 @@ import MangoFestival from './components/MangoFestival';
 import FloatingWhatsAppButton from './components/FloatingWhatsAppButton';
 import OrganicProduct from './components/OrganicProduct';
 
-export default function HomeClient() {
+export default function HomeClient({ mangoes = [], pickles = [], organic = [] }) {
   return (
     <div className="min-h-screen bg-green-50">
       <Navbar />
@@ -28,9 +27,9 @@ export default function HomeClient() {
       </section>
 
       <FeaturesCard />
-      <MangoCard />
-      <PickleCard />
-      <OrganicProduct />
+      <MangoCard products={mangoes} />
+      <PickleCard products={pickles} />
+      <OrganicProduct products={organic} />
       <MangoFestival />
       
       <Footer />

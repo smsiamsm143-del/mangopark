@@ -1,5 +1,6 @@
 // ✅ NO "use client" here
 import HomeClient from './HomeClient';
+import { getProductsByCategory } from '@/lib/products';
 
 export const metadata = {
   title: "Mango Park - প্রাকৃতিক আম ও আচার | mangoparkbd.com",
@@ -28,6 +29,12 @@ export const metadata = {
 };
 
 
-export default function HomePage() {
-  return <HomeClient />;
+export default async function HomePage() {
+  const [mangoes, pickles, organic] = await Promise.all([
+    getProductsByCategory('mango'),
+    getProductsByCategory('pickle'),
+    getProductsByCategory('organic'),
+  ]);
+
+  return <HomeClient mangoes={mangoes} pickles={pickles} organic={organic} />;
 }

@@ -3,12 +3,15 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { WHATSAPP_PHONE_NUMBER } from '@/lib/constants';
+import { useCart } from '@/lib/cart/CartContext';
 
 const MobileBottomNavbar = () => {
   const [activeTab, setActiveTab] = useState('');
   const [isVisible, setIsVisible] = useState(true);
   const [lastScrollY, setLastScrollY] = useState(0);
   const pathname = usePathname();
+  const { itemCount } = useCart();
 
   // Auto-hide on scroll down, show on scroll up
   useEffect(() => {
@@ -38,15 +41,16 @@ const MobileBottomNavbar = () => {
       setActiveTab('activities');
     } else if (pathname === '/reviews') {
       setActiveTab('reviews');
+    } else if (pathname === '/cart') {
+      setActiveTab('cart');
     } else {
       setActiveTab('');
     }
   }, [pathname]);
 
   const handleWhatsAppClick = () => {
-    const phoneNumber = '8801324115617';
     const message = 'Hello! I would like to know more about Mango Park products.';
-    const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+    const whatsappUrl = `https://wa.me/${WHATSAPP_PHONE_NUMBER}?text=${encodeURIComponent(message)}`;
     window.open(whatsappUrl, '_blank');
     
     // Haptic feedback if available
@@ -139,8 +143,8 @@ const MobileBottomNavbar = () => {
         
         {/* Main Navigation Bar */}
         <div className="bg-white/95 backdrop-blur-md border-t border-gray-200 shadow-lg" >
-          <div className="grid grid-cols-5 h-16">
-            
+          <div className="grid grid-cols-6 h-16">
+
             {/* Navigation Items */}
             {navItems.map((item) => (
               <Link
@@ -173,7 +177,28 @@ const MobileBottomNavbar = () => {
                 )}
               </Link>
             ))}
-            
+
+            {/* Cart Tab */}
+            <Link
+              href="/cart"
+              className={`flex flex-col items-center justify-center space-y-1 transition-all duration-200 active:scale-95 relative ${
+                activeTab === 'cart' ? 'text-orange-600 bg-orange-50' : 'text-gray-600 hover:text-orange-500 hover:bg-gray-50'
+              }`}
+              onClick={() => handleTabPress('cart')}
+            >
+              <div className="relative">
+                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+                </svg>
+                {itemCount > 0 && (
+                  <span className="absolute -top-2 -right-2 bg-orange-600 text-white text-[10px] font-bold rounded-full w-4 h-4 flex items-center justify-center">
+                    {itemCount > 9 ? '9+' : itemCount}
+                  </span>
+                )}
+              </div>
+              <span className="text-xs font-medium leading-none">কার্ট</span>
+            </Link>
+
             {/* WhatsApp Button */}
             <button
               onClick={handleWhatsAppClick}

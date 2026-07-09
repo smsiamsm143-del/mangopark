@@ -1,6 +1,8 @@
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import MobileBottomNavbar from "./components/MobileBottomNavbar";
+import CartToast from "./components/CartToast";
+import { CartProvider } from "@/lib/cart/CartContext";
 
 
 
@@ -50,9 +52,11 @@ export default function RootLayout({ children }) {
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        
-        <main>{children}</main>
-        <MobileBottomNavbar/>
+        <CartProvider>
+          <main>{children}</main>
+          <MobileBottomNavbar/>
+          <CartToast />
+        </CartProvider>
       </body>
     </html>
   );

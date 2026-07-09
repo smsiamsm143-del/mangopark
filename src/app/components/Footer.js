@@ -3,21 +3,21 @@
 import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
+import { WHATSAPP_PHONE_NUMBER, CONTACT_EMAIL } from '@/lib/constants';
 
 const Footer = () => {
   const handleWhatsAppClick = () => {
-    const phoneNumber = '8801324115617';
     const message = 'Hello! I would like to know more about Mango Park products.';
-    const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+    const whatsappUrl = `https://wa.me/${WHATSAPP_PHONE_NUMBER}?text=${encodeURIComponent(message)}`;
     window.open(whatsappUrl, '_blank');
   };
 
   const handleCallClick = () => {
-    window.location.href = 'tel:+8801324115617';
+    window.location.href = `tel:+${WHATSAPP_PHONE_NUMBER}`;
   };
 
   const handleEmailClick = () => {
-    window.location.href = 'mailto:mangopark143@gmail.com';
+    window.location.href = `mailto:${CONTACT_EMAIL}`;
   };
 
   const currentYear = new Date().getFullYear();
@@ -173,11 +173,11 @@ const Footer = () => {
                 <div className="flex items-center space-x-3">
                   <span className="text-red-500">✉️</span>
                   <div>
-                    <button 
+                    <button
                       onClick={handleEmailClick}
                       className="text-gray-800 hover:text-white transition-colors duration-300 text-sm md:text-base font-medium"
                     >
-                      mangopark143@gmail.com
+                      {CONTACT_EMAIL}
                     </button>
                   </div>
                 </div>
@@ -200,7 +200,12 @@ const Footer = () => {
               </div>
 
               {/* Bottom Links */}
-              
+              <Link
+                href="/admin/login"
+                className="text-gray-600 hover:text-white text-xs md:text-sm transition-colors duration-300"
+              >
+                Admin Login
+              </Link>
             </div>
             
             {/* Quality Badge */}

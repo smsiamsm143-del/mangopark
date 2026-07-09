@@ -5,6 +5,7 @@ import Image from 'next/image';
 import Navbar from '../components/Navbar';  // Adjust path as needed
 import Footer from '../components/Footer';  // Adjust path as needed
 import Head from 'next/head';
+import { WHATSAPP_PHONE_NUMBER } from '@/lib/constants';
 
 const ActivitiesPage = () => {
   return (
@@ -215,9 +216,8 @@ const ActivitiesPage = () => {
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <button 
                   onClick={() => {
-                    const phoneNumber = '8801324115617';
                     const message = 'Hello! I would like to know more about your activities and visit your farm.';
-                    const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+                    const whatsappUrl = `https://wa.me/${WHATSAPP_PHONE_NUMBER}?text=${encodeURIComponent(message)}`;
                     window.open(whatsappUrl, '_blank');
                   }}
                   className="bg-green-600 hover:bg-green-700 text-white px-8 py-4 rounded-full font-semibold text-lg transition-all duration-300 transform hover:scale-105 shadow-lg"
@@ -227,7 +227,7 @@ const ActivitiesPage = () => {
                 </button>
                 
                 <button 
-                  onClick={() => window.location.href = 'tel:+8801324115617'}
+                  onClick={() => window.location.href = `tel:+${WHATSAPP_PHONE_NUMBER}`}
                   className="bg-orange-600 hover:bg-orange-700 text-white px-8 py-4 rounded-full font-semibold text-lg transition-all duration-300 transform hover:scale-105 shadow-lg"
                 >
                   <span className="mr-2">📞</span>

@@ -1,0 +1,27 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1783469992106,
+      "tag": "0000_motionless_peter_quill",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1783474168597,
+      "tag": "0001_secret_sharon_ventura",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1783487942570,
+      "tag": "0002_broad_mockingbird",
+      "breakpoints": true
+    }
+  ]
+}

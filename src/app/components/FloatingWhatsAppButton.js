@@ -1,9 +1,10 @@
 'use client';
 import { useEffect } from 'react';
 import Image from 'next/image'; // Added import
+import { WHATSAPP_PHONE_NUMBER } from '@/lib/constants';
 
 const FloatingWhatsAppButton = () => {
-  const whatsappLink = "https://wa.me/8801324115617?text=Hello! I would like to know more about Mango Park products.";
+  const whatsappLink = `https://wa.me/${WHATSAPP_PHONE_NUMBER}?text=Hello! I would like to know more about Mango Park products.`;
   
 
   useEffect(() => {

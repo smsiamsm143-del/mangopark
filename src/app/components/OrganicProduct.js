@@ -2,16 +2,13 @@
 
 import React, { useState } from 'react';
 import Image from 'next/image';
+import { useCart } from '@/lib/cart/CartContext';
+import { formatTaka } from '@/lib/format';
+import ProductBadges from './ProductBadges';
 
-const OrganicProduct = () => {
+const OrganicProduct = ({ products = [] }) => {
   const [activeCard, setActiveCard] = useState(null);
-
-  // Organic product data - add new products here with their image names
-  const organicProducts = [
-    { name: 'আমসত্ত্ব', image: '/organic/amsotto.png' },
-    { name: 'প্রাকৃতিক চাকের মধু', image: '/organic/modhu.jpeg' },
-    { name: 'খেজুরের গুড়', image: '/organic/gur.jpeg' }
-  ];
+  const { addItem } = useCart();
 
   const handleCardTouch = (cardIndex) => {
     setActiveCard(activeCard === cardIndex ? null : cardIndex);
@@ -40,9 +37,9 @@ const OrganicProduct = () => {
 
         {/* Organic Product Cards Grid */}
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 gap-6 md:gap-8 lg:gap-10 max-w-5xl mx-auto">
-          {organicProducts.map((product, index) => (
+          {products.map((product, index) => (
             <div
-              key={index}
+              key={product.id}
               className={`group relative bg-white rounded-2xl md:rounded-3xl shadow-lg transition-all duration-500 ease-out overflow-hidden cursor-pointer
                 ${activeCard === index ? 'scale-105 shadow-2xl' : 'hover:scale-105 hover:shadow-2xl'}
                 md:hover:scale-105 active:scale-95`}
@@ -59,8 +56,8 @@ const OrganicProduct = () => {
                   ${activeCard === index ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'}`}></div>
                 
                 <Image
-                  src={product.image}
-                  alt={product.name}
+                  src={product.imageUrl}
+                  alt={product.nameBn}
                   fill
                   className={`object-cover transition-transform duration-700 ease-out
                     ${activeCard === index ? 'scale-110' : 'group-hover:scale-110'}`}
@@ -80,12 +77,28 @@ const OrganicProduct = () => {
               <div className="relative p-4 md:p-6 z-20">
                 <h3 className={`text-base md:text-lg lg:text-xl font-bold text-gray-800 text-center leading-tight transition-colors duration-300 min-h-[2.5rem] md:min-h-[3rem] flex items-center justify-center
                   ${activeCard === index ? 'text-green-700' : 'group-hover:text-green-700'}`}>
-                  {product.name}
+                  {product.nameBn}
                 </h3>
-                
+
+                <p className="text-center text-green-700 font-semibold mt-1">
+                  {formatTaka(product.priceCents)} / {product.unitLabel}
+                </p>
+
+                <ProductBadges product={product} />
+
                 {/* Decorative underline */}
                 <div className={`h-0.5 bg-gradient-to-r from-green-400 to-yellow-500 mx-auto mt-2 transition-all duration-500 delay-200
                   ${activeCard === index ? 'w-12' : 'w-0 group-hover:w-12'}`}></div>
+
+                <button
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    addItem(product, product.minOrderQty || 1);
+                  }}
+                  className="mt-3 w-full bg-green-600 hover:bg-green-700 active:scale-95 text-white text-sm font-semibold py-2.5 rounded-xl transition-all duration-200"
+                >
+                  কার্টে যোগ করুন
+                </button>
               </div>
 
               {/* Hover Overlay Effect */}
