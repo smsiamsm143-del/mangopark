@@ -6,74 +6,71 @@ import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import { useCart } from '@/lib/cart/CartContext';
 import { formatTaka } from '@/lib/format';
+import { useLocale } from '@/lib/i18n/LocaleProvider';
 
 export default function CartPage() {
   const { items, updateQuantity, removeItem, subtotalCents, isHydrated } = useCart();
+  const { t } = useLocale();
 
   return (
     <>
       <Navbar />
 
-      <div className="min-h-screen bg-gradient-to-br from-green-50 via-orange-50 to-yellow-50 pt-24 pb-32 md:pb-16">
-        <div className="container mx-auto px-4 max-w-3xl">
-          <h1 className="text-3xl md:text-4xl font-bold text-gray-800 mb-8 text-center">
-            আপনার কার্ট
-          </h1>
+      <div className="min-h-screen bg-ground pt-8 pb-32 md:pb-16">
+        <div className="mx-auto max-w-3xl px-4">
+          <h1 className="mb-8 text-center text-3xl font-semibold text-ink md:text-4xl">{t.cart.title}</h1>
 
           {!isHydrated ? null : items.length === 0 ? (
-            <div className="text-center bg-white rounded-2xl shadow-lg p-10">
-              <p className="text-xl text-gray-600 mb-6">আপনার কার্ট খালি আছে।</p>
+            <div className="rounded-2xl border border-line bg-surface p-10 text-center">
+              <p className="mb-6 text-lg text-ink-muted">{t.cart.empty}</p>
               <Link
                 href="/products"
-                className="inline-block bg-orange-600 hover:bg-orange-700 text-white px-8 py-4 rounded-full font-bold text-lg transition-all duration-300"
+                className="inline-block rounded-full bg-orange-dark px-8 py-3.5 text-base font-semibold text-white transition-colors hover:brightness-90"
               >
-                পণ্য দেখুন
+                {t.common.viewProducts}
               </Link>
             </div>
           ) : (
             <>
-              <div className="space-y-4">
+              <div className="space-y-3">
                 {items.map((item) => (
-                  <div
-                    key={item.productId}
-                    className="bg-white rounded-2xl shadow-lg p-4 flex items-center gap-4"
-                  >
-                    <div className="relative w-20 h-20 flex-shrink-0 rounded-xl overflow-hidden">
+                  <div key={item.productId} className="flex items-center gap-4 rounded-2xl border border-line bg-surface p-4">
+                    <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-xl">
                       <Image src={item.imageUrl} alt={item.nameBn} fill className="object-cover" />
                     </div>
 
-                    <div className="flex-1 min-w-0">
-                      <h3 className="font-bold text-gray-800 truncate">{item.nameBn}</h3>
-                      <p className="text-orange-600 font-semibold">
+                    <div className="min-w-0 flex-1">
+                      <h3 className="truncate font-semibold text-ink">{item.nameBn}</h3>
+                      <p className="font-semibold text-orange-dark">
                         {formatTaka(item.priceCents)} / {item.unitLabel}
                       </p>
 
-                      <div className="flex items-center gap-3 mt-2">
+                      <div className="mt-2 flex items-center gap-3">
                         <button
                           onClick={() => updateQuantity(item.productId, item.quantity - 1)}
-                          className="w-8 h-8 rounded-full bg-gray-200 hover:bg-gray-300 active:scale-95 text-lg font-bold text-gray-900 border border-gray-300 flex items-center justify-center"
-                          aria-label="কমান"
+                          className="flex h-11 w-11 items-center justify-center rounded-full border border-line text-lg font-bold text-ink transition-colors hover:bg-ground active:scale-95"
+                          aria-label={t.cart.decrease}
                         >
                           −
                         </button>
-                        <span className="w-6 text-center font-bold text-gray-900">{item.quantity}</span>
+                        <span className="w-6 text-center font-semibold text-ink">{item.quantity}</span>
                         <button
                           onClick={() => updateQuantity(item.productId, item.quantity + 1)}
-                          className="w-8 h-8 rounded-full bg-gray-200 hover:bg-gray-300 active:scale-95 text-lg font-bold text-gray-900 border border-gray-300 flex items-center justify-center"
-                          aria-label="বাড়ান"
+                          className="flex h-11 w-11 items-center justify-center rounded-full border border-line text-lg font-bold text-ink transition-colors hover:bg-ground active:scale-95"
+                          aria-label={t.cart.increase}
                         >
                           +
                         </button>
                         <button
                           onClick={() => removeItem(item.productId)}
-                          className="ml-auto text-red-500 hover:text-red-700 text-sm font-semibold"
+                          className="ml-auto text-sm font-semibold text-orange-dark hover:text-orange-dark"
                         >
-                          মুছে ফেলুন
+                          {t.cart.remove}
                         </button>
                       </div>
                     </div>
 
-                    <div className="text-right font-bold text-gray-800 whitespace-nowrap">
+                    <div className="whitespace-nowrap font-semibold text-ink">
                       {formatTaka(item.priceCents * item.quantity)}
                     </div>
                   </div>
@@ -81,15 +78,15 @@ export default function CartPage() {
               </div>
 
               {/* Desktop subtotal + checkout */}
-              <div className="hidden md:flex justify-between items-center bg-white rounded-2xl shadow-lg p-6 mt-6">
-                <span className="text-xl font-bold text-gray-800">সাবটোটাল</span>
-                <span className="text-2xl font-bold text-orange-600">{formatTaka(subtotalCents)}</span>
+              <div className="mt-6 hidden items-center justify-between rounded-2xl border border-line bg-surface p-6 md:flex">
+                <span className="text-lg font-semibold text-ink">{t.common.subtotal}</span>
+                <span className="text-xl font-bold text-orange-dark">{formatTaka(subtotalCents)}</span>
               </div>
               <Link
                 href="/checkout"
-                className="hidden md:block text-center mt-4 bg-green-600 hover:bg-green-700 text-white py-4 rounded-full font-bold text-lg transition-all duration-300 shadow-lg"
+                className="mt-4 hidden rounded-full bg-leaf py-4 text-center text-base font-semibold text-white transition-colors hover:bg-leaf-dark md:block"
               >
-                চেকআউট করুন
+                {t.cart.checkout}
               </Link>
             </>
           )}
@@ -98,16 +95,16 @@ export default function CartPage() {
 
       {/* Mobile sticky checkout bar */}
       {isHydrated && items.length > 0 && (
-        <div className="md:hidden fixed bottom-16 left-0 right-0 z-40 bg-white border-t border-gray-200 shadow-lg px-4 py-3 flex items-center justify-between gap-4">
+        <div className="fixed bottom-16 left-0 right-0 z-sticky flex items-center justify-between gap-4 border-t border-line bg-surface px-4 py-3 md:hidden">
           <div>
-            <p className="text-xs text-gray-500">সাবটোটাল</p>
-            <p className="text-lg font-bold text-orange-600">{formatTaka(subtotalCents)}</p>
+            <p className="text-xs text-ink-muted">{t.common.subtotal}</p>
+            <p className="text-lg font-bold text-orange-dark">{formatTaka(subtotalCents)}</p>
           </div>
           <Link
             href="/checkout"
-            className="flex-1 text-center bg-green-600 hover:bg-green-700 active:scale-95 text-white py-3 rounded-full font-bold transition-all duration-200"
+            className="flex-1 rounded-full bg-leaf py-3 text-center font-semibold text-white transition-transform active:scale-95"
           >
-            চেকআউট করুন
+            {t.cart.checkout}
           </Link>
         </div>
       )}

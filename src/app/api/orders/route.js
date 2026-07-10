@@ -67,6 +67,8 @@ export async function POST(request) {
     resolvedItems.push({
       productId: product.id,
       nameSnapshot: product.nameBn,
+      unitLabelSnapshot: product.unitLabel,
+      qualitySnapshot: product.quality,
       unitPriceCents: product.priceCents,
       quantity: qty,
       lineTotalCents: product.priceCents * qty,
@@ -121,6 +123,8 @@ export async function POST(request) {
       orderId: orderRow.id,
       productId: i.productId,
       productNameSnapshot: i.nameSnapshot,
+      unitLabelSnapshot: i.unitLabelSnapshot,
+      qualitySnapshot: i.qualitySnapshot,
       unitPriceCents: i.unitPriceCents,
       quantity: i.quantity,
       lineTotalCents: i.lineTotalCents,

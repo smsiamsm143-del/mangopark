@@ -9,7 +9,7 @@ export default async function EditCartonPage({ params }) {
 
   return (
     <div>
-      <h1 className="text-2xl font-bold text-gray-800 mb-6">বক্স সম্পাদনা করুন</h1>
+      <h1 className="text-2xl font-bold text-gray-800 mb-6">Edit Carton</h1>
       <CartonForm mode="edit" carton={carton} />
     </div>
   );

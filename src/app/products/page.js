@@ -6,6 +6,8 @@ import PickleCard from '../components/PickleCard';
 import OrganicProduct from '../components/OrganicProduct';
 import OrderCtaButtons from '../components/OrderCtaButtons';
 import { getProductsByCategory } from '@/lib/products';
+import { getLocale } from '@/lib/i18n/getLocale';
+import { getDictionary } from '@/lib/i18n/dictionaries';
 
 export const metadata = {
   title: 'আমাদের পণ্যসমূহ - Mango Park',
@@ -14,6 +16,9 @@ export const metadata = {
 };
 
 const ProductsPage = async () => {
+  const locale = await getLocale();
+  const t = getDictionary(locale);
+
   const [mangoes, pickles, organic] = await Promise.all([
     getProductsByCategory('mango'),
     getProductsByCategory('pickle'),
@@ -25,121 +30,88 @@ const ProductsPage = async () => {
       <Navbar />
       <Carousel />
 
-      <div className="min-h-screen bg-gradient-to-br from-green-50 via-orange-50 to-yellow-50">
-
-        {/* Hero Section */}
-        <section className="pt-24 pb-12 md:pt-32 md:pb-20 relative overflow-hidden">
-          <div className="absolute inset-0 bg-gradient-to-r from-green-600/10 to-orange-600/10"></div>
-          <div className="container mx-auto px-4 relative z-10">
-            <div className="text-center max-w-4xl mx-auto">
-              <div className="inline-flex items-center justify-center mb-6">
-                <div className="w-16 h-1 bg-gradient-to-r from-green-500 to-orange-500 rounded-full"></div>
-                <div className="mx-4">
-                  <span className="text-5xl">🛒</span>
-                </div>
-                <div className="w-16 h-1 bg-gradient-to-r from-orange-500 to-green-500 rounded-full"></div>
-              </div>
-
-              <h1 className="text-4xl md:text-6xl font-bold text-gray-800 mb-6">
-                আমাদের পণ্যসমূহ
-              </h1>
-              <p className="text-xl md:text-2xl text-gray-600 leading-relaxed mb-8">
-                ১১৭ বিঘা বাগান থেকে সরাসরি সংগ্রহ করা প্রাকৃতিক আম, ঐতিহ্যবাহী আচার এবং জৈব পণ্য
-              </p>
-            </div>
-          </div>
+      <div className="bg-ground">
+        {/* Hero */}
+        <section className="mx-auto max-w-3xl px-4 pt-10 pb-6 text-center md:pt-14">
+          <h1 className="mb-3 text-3xl font-semibold text-ink md:text-4xl">{t.productsPage.heroTitle}</h1>
+          <p className="text-base leading-relaxed text-ink-muted md:text-lg">{t.productsPage.heroSubtitle}</p>
         </section>
 
-        {/* Mango Section */}
         <div id="mangoes">
           <MangoCard products={mangoes} />
         </div>
-
-        {/* Pickles Section */}
         <div id="pickles">
           <PickleCard products={pickles} />
         </div>
-
-        {/* Organic Products Section */}
         <div id="organic">
           <OrganicProduct products={organic} />
         </div>
 
         {/* Product Statistics */}
-        <section className="py-16 bg-gradient-to-r from-green-600 to-orange-600 text-white">
-          <div className="container mx-auto px-4">
-            <div className="text-center mb-12">
-              <h2 className="text-3xl md:text-4xl font-bold mb-4">আমাদের পণ্যের পরিসংখ্যান</h2>
-              <p className="text-xl opacity-90">গুণমান ও বৈচিত্র্যে এগিয়ে</p>
+        <section className="bg-orange-dark py-14 text-white md:py-16">
+          <div className="mx-auto max-w-4xl px-4">
+            <div className="mb-10 text-center">
+              <h2 className="text-2xl font-semibold md:text-3xl">{t.productsPage.statsTitle}</h2>
+              <p className="mt-1 opacity-90">{t.productsPage.statsSubtitle}</p>
             </div>
-
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center max-w-4xl mx-auto">
-              <div className="group">
-                <div className="text-4xl md:text-5xl font-bold mb-2 group-hover:scale-110 transition-transform duration-300">{mangoes.length}</div>
-                <div className="text-lg md:text-xl opacity-90">জাতের আম</div>
+            <div className="grid grid-cols-2 gap-8 text-center md:grid-cols-4">
+              <div>
+                <div className="text-3xl font-bold md:text-4xl">{mangoes.length}</div>
+                <div className="mt-1 text-sm opacity-90 md:text-base">{t.productsPage.statMangoVarieties}</div>
               </div>
-              <div className="group">
-                <div className="text-4xl md:text-5xl font-bold mb-2 group-hover:scale-110 transition-transform duration-300">{pickles.length}</div>
-                <div className="text-lg md:text-xl opacity-90">ধরনের আচার</div>
+              <div>
+                <div className="text-3xl font-bold md:text-4xl">{pickles.length}</div>
+                <div className="mt-1 text-sm opacity-90 md:text-base">{t.productsPage.statPickleTypes}</div>
               </div>
-              <div className="group">
-                <div className="text-4xl md:text-5xl font-bold mb-2 group-hover:scale-110 transition-transform duration-300">{organic.length}</div>
-                <div className="text-lg md:text-xl opacity-90">অর্গানিক পণ্য</div>
+              <div>
+                <div className="text-3xl font-bold md:text-4xl">{organic.length}</div>
+                <div className="mt-1 text-sm opacity-90 md:text-base">{t.productsPage.statOrganicProducts}</div>
               </div>
-              <div className="group">
-                <div className="text-4xl md:text-5xl font-bold mb-2 group-hover:scale-110 transition-transform duration-300">১০০%</div>
-                <div className="text-lg md:text-xl opacity-90">প্রাকৃতিক</div>
+              <div>
+                <div className="text-3xl font-bold md:text-4xl">100%</div>
+                <div className="mt-1 text-sm opacity-90 md:text-base">{t.productsPage.statNatural}</div>
               </div>
             </div>
           </div>
         </section>
 
         {/* Quality Assurance */}
-        <section className="py-16">
-          <div className="container mx-auto px-4">
-            <div className="max-w-4xl mx-auto text-center">
-              <h2 className="text-3xl md:text-4xl font-bold text-gray-800 mb-8">
-                মানের নিশ্চয়তা
-              </h2>
-
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <div className="bg-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-shadow duration-300 border border-orange-100">
-                  <div className="w-16 h-16 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                    <span className="text-2xl">🏆</span>
-                  </div>
-                  <h3 className="text-xl font-bold text-gray-800 mb-3">পুরস্কার প্রাপ্ত</h3>
-                  <p className="text-gray-600">ম্যাঙ্গো ফেস্টিভাল ২০২৫ এ সম্মাননা প্রাপ্ত</p>
+        <section className="py-14 md:py-16">
+          <div className="mx-auto max-w-4xl px-4 text-center">
+            <h2 className="mb-8 text-2xl font-semibold text-ink md:text-3xl">{t.productsPage.qualityTitle}</h2>
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+              <div className="rounded-2xl border border-line bg-surface p-6">
+                <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-orange-light text-orange-dark">
+                  <svg className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth={1.75} viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
                 </div>
-
-                <div className="bg-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-shadow duration-300 border border-yellow-100">
-                  <div className="w-16 h-16 bg-yellow-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                    <span className="text-2xl">👨‍👩‍👧‍👦</span>
-                  </div>
-                  <h3 className="text-xl font-bold text-gray-800 mb-3">পারিবারিক ব্যবসা</h3>
-                  <p className="text-gray-600">পারিবারিক ঐতিহ্য</p>
+                <h3 className="mb-2 font-semibold text-ink">{t.productsPage.qualityAward}</h3>
+                <p className="text-sm text-ink-muted">{t.productsPage.qualityAwardDesc}</p>
+              </div>
+              <div className="rounded-2xl border border-line bg-surface p-6">
+                <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-leaf-light text-leaf">
+                  <svg className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth={1.75} viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M17 20h5v-2a4 4 0 00-3-3.87M9 20H4v-2a4 4 0 013-3.87m6-1.13a4 4 0 10-4-4 4 4 0 004 4zm6-4a4 4 0 11-8 0 4 4 0 018 0z" />
+                  </svg>
                 </div>
+                <h3 className="mb-2 font-semibold text-ink">{t.productsPage.qualityFamily}</h3>
+                <p className="text-sm text-ink-muted">{t.productsPage.qualityFamilyDesc}</p>
               </div>
             </div>
           </div>
         </section>
 
-        {/* Call to Action */}
-        <section className="py-16 bg-gradient-to-r from-orange-600 to-red-600 text-white">
-          <div className="container mx-auto px-4 text-center">
-            <h2 className="text-3xl md:text-4xl font-bold mb-6">
-              আজই অর্ডার করুন
-            </h2>
-            <p className="text-xl mb-8 opacity-90 max-w-2xl mx-auto">
-              সব ধরনের প্রাকৃতিক পণ্য একসাথে পেতে আজই কার্টে যোগ করুন এবং চেকআউট করুন।
-              বিশেষ ছাড় ও অফারের জন্য হোয়াটসঅ্যাপে মেসেজ করুন।
-            </p>
-
+        {/* CTA */}
+        <section className="border-t border-line bg-surface py-14 md:py-16">
+          <div className="mx-auto max-w-2xl px-4 text-center">
+            <h2 className="mb-4 text-2xl font-semibold text-ink md:text-3xl">{t.productsPage.ctaTitle}</h2>
+            <p className="mb-8 leading-relaxed text-ink-muted">{t.productsPage.ctaSubtitle}</p>
             <OrderCtaButtons message="Hello! I would like to order products from Mango Park. Please let me know about availability and pricing." />
           </div>
         </section>
 
-        {/* Bottom Spacing for Mobile Nav */}
-        <div className="h-20 md:h-0"></div>
+        <div className="h-20 md:h-0" />
       </div>
 
       <Footer />

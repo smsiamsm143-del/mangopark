@@ -9,7 +9,7 @@ export default async function EditProductPage({ params }) {
 
   return (
     <div>
-      <h1 className="text-2xl font-bold text-gray-800 mb-6">পণ্য সম্পাদনা করুন</h1>
+      <h1 className="text-2xl font-bold text-gray-800 mb-6">Edit Product</h1>
       <ProductForm mode="edit" product={product} />
     </div>
   );

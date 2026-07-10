@@ -6,7 +6,7 @@ export default function DeleteCartonButton({ cartonId }) {
   const router = useRouter();
 
   const handleDelete = async () => {
-    if (!confirm('এই বক্স সাইজটি মুছে ফেলতে চান?')) return;
+    if (!confirm('Delete this carton size?')) return;
     const res = await fetch(`/api/admin/cartons/${cartonId}`, { method: 'DELETE' });
     if (res.ok) router.refresh();
   };

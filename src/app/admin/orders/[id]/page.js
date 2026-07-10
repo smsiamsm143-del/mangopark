@@ -1,6 +1,6 @@
 import { notFound } from 'next/navigation';
 import { getOrderById } from '@/lib/orders';
-import { formatTaka } from '@/lib/format';
+import { formatTaka, formatOrderItemLine } from '@/lib/format';
 import OrderActions from './OrderActions';
 
 export default async function AdminOrderDetailPage({ params }) {
@@ -30,7 +30,7 @@ export default async function AdminOrderDetailPage({ params }) {
           <div className="space-y-1 mb-4">
             {items.map((item) => (
               <div key={item.id} className="flex justify-between text-sm">
-                <span>{item.productNameSnapshot} x{item.quantity}</span>
+                <span>{formatOrderItemLine(item)}</span>
                 <span className="font-semibold">{formatTaka(item.lineTotalCents)}</span>
               </div>
             ))}

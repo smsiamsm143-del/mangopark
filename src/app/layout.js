@@ -1,19 +1,31 @@
-import { Geist, Geist_Mono } from "next/font/google";
+import { Noto_Serif_Bengali, Noto_Serif, Hind_Siliguri } from "next/font/google";
 import "./globals.css";
 import MobileBottomNavbar from "./components/MobileBottomNavbar";
 import CartToast from "./components/CartToast";
+import FloatingWhatsAppButton from "./components/FloatingWhatsAppButton";
 import { CartProvider } from "@/lib/cart/CartContext";
+import { LocaleProvider } from "@/lib/i18n/LocaleProvider";
+import { getLocale } from "@/lib/i18n/getLocale";
 
-
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
+const bodyFont = Hind_Siliguri({
+  variable: "--font-body",
+  subsets: ["bengali", "latin"],
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const displayFontBn = Noto_Serif_Bengali({
+  variable: "--font-noto-serif-bn",
+  subsets: ["bengali"],
+  weight: ["500", "600", "700"],
+  display: "swap",
+});
+
+const displayFontEn = Noto_Serif({
+  variable: "--font-noto-serif-en",
   subsets: ["latin"],
+  weight: ["500", "600", "700"],
+  display: "swap",
 });
 
 export const metadata = {
@@ -46,17 +58,22 @@ export const metadata = {
   },
 };
 
-export default function RootLayout({ children }) {
+export default async function RootLayout({ children }) {
+  const locale = await getLocale();
+
   return (
-    <html lang="bn">
+    <html lang={locale}>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${bodyFont.variable} ${displayFontBn.variable} ${displayFontEn.variable} antialiased`}
       >
-        <CartProvider>
-          <main>{children}</main>
-          <MobileBottomNavbar/>
-          <CartToast />
-        </CartProvider>
+        <LocaleProvider locale={locale}>
+          <CartProvider>
+            <main>{children}</main>
+            <MobileBottomNavbar/>
+            <CartToast />
+            <FloatingWhatsAppButton />
+          </CartProvider>
+        </LocaleProvider>
       </body>
     </html>
   );

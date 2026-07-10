@@ -8,13 +8,13 @@ export default function DeleteProductButton({ productId }) {
   const [error, setError] = useState('');
 
   const handleDelete = async () => {
-    if (!confirm('আপনি কি নিশ্চিত এই পণ্যটি মুছে ফেলতে চান?')) return;
+    if (!confirm('Are you sure you want to delete this product?')) return;
 
     const res = await fetch(`/api/admin/products/${productId}`, { method: 'DELETE' });
     const data = await res.json().catch(() => ({}));
 
     if (!res.ok) {
-      setError(data.error || 'মুছে ফেলা যায়নি।');
+      setError(data.error || 'Could not delete.');
       return;
     }
     router.refresh();

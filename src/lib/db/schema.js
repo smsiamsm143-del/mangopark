@@ -58,6 +58,8 @@ export const orderItems = pgTable('order_items', {
     .references(() => orders.id, { onDelete: 'cascade' }),
   productId: integer('product_id').references(() => products.id),
   productNameSnapshot: text('product_name_snapshot').notNull(),
+  unitLabelSnapshot: text('unit_label_snapshot'),
+  qualitySnapshot: text('quality_snapshot'),
   unitPriceCents: integer('unit_price_cents').notNull(),
   quantity: integer('quantity').notNull(),
   lineTotalCents: integer('line_total_cents').notNull(),

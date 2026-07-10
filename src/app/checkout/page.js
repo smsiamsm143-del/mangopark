@@ -7,17 +7,20 @@ import Footer from '../components/Footer';
 import { useCart } from '@/lib/cart/CartContext';
 import { formatTaka } from '@/lib/format';
 import { calculateCartonPacking } from '@/lib/packaging';
+import { useLocale } from '@/lib/i18n/LocaleProvider';
 
-const DISTRICTS = [
-  'নওগাঁ', 'রাজশাহী', 'ঢাকা', 'চট্টগ্রাম', 'খুলনা', 'সিলেট', 'বরিশাল', 'রংপুর', 'ময়মনসিংহ', 'অন্যান্য',
-];
+// Stored/submitted district value stays in Bangla regardless of display language
+// (matches DB + English-only admin panel expectations). Index-aligned with
+// t.checkout.districts, which supplies the display label per language.
+const DISTRICT_VALUES = ['নওগাঁ', 'রাজশাহী', 'ঢাকা', 'চট্টগ্রাম', 'খুলনা', 'সিলেট', 'বরিশাল', 'রংপুর', 'ময়মনসিংহ', 'অন্যান্য'];
 
 const inputClass =
-  'w-full border border-gray-300 rounded-xl px-4 py-3 text-base text-gray-900 placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-orange-400';
+  'w-full border border-line rounded-xl px-4 py-3 text-base text-ink placeholder:text-ink-muted focus:outline-none focus:ring-2 focus:ring-orange';
 
 export default function CheckoutPage() {
   const { items, subtotalCents, clearCart, isHydrated } = useCart();
   const router = useRouter();
+  const { t } = useLocale();
 
   const [config, setConfig] = useState(null);
 
@@ -32,7 +35,7 @@ export default function CheckoutPage() {
     name: '',
     phone: '',
     address: '',
-    district: DISTRICTS[0],
+    district: DISTRICT_VALUES[0],
     note: '',
     deliveryMethod: 'home',
     paymentMethod: 'cod',
@@ -73,11 +76,11 @@ export default function CheckoutPage() {
     setError('');
 
     if (!form.name.trim() || !form.phone.trim() || !form.address.trim()) {
-      setError('অনুগ্রহ করে নাম, ফোন নম্বর এবং ঠিকানা পূরণ করুন।');
+      setError(t.checkout.errorRequired);
       return;
     }
     if (form.paymentMethod !== 'cod' && !form.transactionId.trim()) {
-      setError('অনুগ্রহ করে পেমেন্টের ট্রানজেকশন আইডি দিন।');
+      setError(t.checkout.errorTransactionId);
       return;
     }
 
@@ -103,7 +106,7 @@ export default function CheckoutPage() {
 
       const data = await res.json();
       if (!res.ok) {
-        setError(data.error || 'অর্ডার করতে সমস্যা হয়েছে, আবার চেষ্টা করুন।');
+        setError(data.error || t.checkout.errorGeneric);
         setSubmitting(false);
         return;
       }
@@ -111,7 +114,7 @@ export default function CheckoutPage() {
       clearCart();
       router.push(`/order-confirmation/${data.orderNumber}`);
     } catch {
-      setError('নেটওয়ার্ক সমস্যা হয়েছে, আবার চেষ্টা করুন।');
+      setError(t.checkout.errorNetwork);
       setSubmitting(false);
     }
   };
@@ -120,11 +123,11 @@ export default function CheckoutPage() {
     return (
       <>
         <Navbar />
-        <div className="min-h-screen flex items-center justify-center pt-24 pb-16 bg-gradient-to-br from-green-50 via-orange-50 to-yellow-50">
-          <div className="text-center bg-white rounded-2xl shadow-lg p-10">
-            <p className="text-xl text-gray-600 mb-6">আপনার কার্ট খালি আছে।</p>
-            <a href="/products" className="inline-block bg-orange-600 hover:bg-orange-700 text-white px-8 py-4 rounded-full font-bold text-lg">
-              পণ্য দেখুন
+        <div className="flex min-h-screen items-center justify-center bg-ground pt-8 pb-16">
+          <div className="rounded-2xl border border-line bg-surface p-10 text-center">
+            <p className="mb-6 text-lg text-ink-muted">{t.cart.empty}</p>
+            <a href="/products" className="inline-block rounded-full bg-orange-dark px-8 py-3.5 text-base font-semibold text-white hover:brightness-90">
+              {t.common.viewProducts}
             </a>
           </div>
         </div>
@@ -137,51 +140,51 @@ export default function CheckoutPage() {
     <>
       <Navbar />
 
-      <div className="min-h-screen bg-gradient-to-br from-green-50 via-orange-50 to-yellow-50 pt-24 pb-32 md:pb-16">
-        <div className="container mx-auto px-4 max-w-2xl">
-          <h1 className="text-3xl md:text-4xl font-bold text-gray-800 mb-8 text-center">চেকআউট</h1>
+      <div className="min-h-screen bg-ground pt-8 pb-32 md:pb-16">
+        <div className="mx-auto max-w-2xl px-4">
+          <h1 className="mb-8 text-center text-3xl font-semibold text-ink md:text-4xl">{t.checkout.title}</h1>
 
-          <form onSubmit={handleSubmit} className="bg-white rounded-2xl shadow-lg p-6 space-y-5">
+          <form onSubmit={handleSubmit} className="space-y-5 rounded-2xl border border-line bg-surface p-6">
             <div>
-              <label className="block font-semibold text-gray-700 mb-1">নাম *</label>
+              <label className="mb-1 block font-semibold text-ink">{t.checkout.name}</label>
               <input type="text" value={form.name} onChange={update('name')} required className={inputClass} />
             </div>
 
             <div>
-              <label className="block font-semibold text-gray-700 mb-1">ফোন নম্বর *</label>
+              <label className="mb-1 block font-semibold text-ink">{t.checkout.phone}</label>
               <input type="tel" value={form.phone} onChange={update('phone')} required placeholder="01XXXXXXXXX" className={inputClass} />
             </div>
 
             <div>
-              <label className="block font-semibold text-gray-700 mb-1">ঠিকানা *</label>
+              <label className="mb-1 block font-semibold text-ink">{t.checkout.address}</label>
               <textarea value={form.address} onChange={update('address')} required rows={3} className={inputClass} />
             </div>
 
             <div>
-              <label className="block font-semibold text-gray-700 mb-1">জেলা</label>
+              <label className="mb-1 block font-semibold text-ink">{t.checkout.district}</label>
               <select value={form.district} onChange={update('district')} className={inputClass}>
-                {DISTRICTS.map((d) => (
-                  <option key={d} value={d}>{d}</option>
+                {DISTRICT_VALUES.map((value, i) => (
+                  <option key={value} value={value}>{t.checkout.districts[i]}</option>
                 ))}
               </select>
             </div>
 
             <div>
-              <label className="block font-semibold text-gray-700 mb-1">নোট (ঐচ্ছিক)</label>
+              <label className="mb-1 block font-semibold text-ink">{t.checkout.note}</label>
               <textarea value={form.note} onChange={update('note')} rows={2} className={inputClass} />
             </div>
 
             <div>
-              <label className="block font-semibold text-gray-700 mb-2">ডেলিভারি পদ্ধতি *</label>
+              <label className="mb-2 block font-semibold text-ink">{t.checkout.deliveryMethod}</label>
               <div className="space-y-2">
                 {[
-                  { id: 'hub', label: 'হাব ডেলিভারি', feeCents: config?.hubFeeCents ?? 0 },
-                  { id: 'home', label: 'হোম ডেলিভারি', feeCents: config?.homeFeeCents ?? 0 },
+                  { id: 'hub', label: t.checkout.hubDelivery, feeCents: config?.hubFeeCents ?? 0 },
+                  { id: 'home', label: t.checkout.homeDelivery, feeCents: config?.homeFeeCents ?? 0 },
                 ].map((opt) => (
                   <label
                     key={opt.id}
-                    className={`flex items-center justify-between border rounded-xl px-4 py-3 cursor-pointer ${
-                      form.deliveryMethod === opt.id ? 'border-orange-500 bg-orange-50' : 'border-gray-300'
+                    className={`flex items-center justify-between rounded-xl border px-4 py-3 cursor-pointer ${
+                      form.deliveryMethod === opt.id ? 'border-orange-dark bg-orange-light' : 'border-line'
                     }`}
                   >
                     <span className="flex items-center gap-3">
@@ -192,10 +195,10 @@ export default function CheckoutPage() {
                         checked={form.deliveryMethod === opt.id}
                         onChange={update('deliveryMethod')}
                       />
-                      <span className="font-medium text-gray-800">{opt.label}</span>
+                      <span className="font-medium text-ink">{opt.label}</span>
                     </span>
-                    <span className="text-sm font-semibold text-gray-600">
-                      {allFreeDelivery ? 'ফ্রি' : formatTaka(opt.feeCents)}
+                    <span className="text-sm font-semibold text-ink-muted">
+                      {allFreeDelivery ? t.common.free : formatTaka(opt.feeCents)}
                     </span>
                   </label>
                 ))}
@@ -203,13 +206,16 @@ export default function CheckoutPage() {
             </div>
 
             <div>
-              <label className="block font-semibold text-gray-700 mb-2">পেমেন্ট পদ্ধতি *</label>
+              <label className="mb-2 block font-semibold text-ink">{t.checkout.paymentMethod}</label>
               <div className="space-y-2">
-                {[{ id: 'cod', label: 'ক্যাশ অন ডেলিভারি' }, ...(config?.paymentAccounts || [])].map((opt) => (
+                {[
+                  { id: 'cod', label: t.checkout.cod },
+                  ...(config?.paymentAccounts || []).map((a) => ({ ...a, label: t.checkout.paymentMethods[a.method] || a.label })),
+                ].map((opt) => (
                   <label
                     key={opt.id || opt.method}
-                    className={`flex items-center gap-3 border rounded-xl px-4 py-3 cursor-pointer ${
-                      form.paymentMethod === (opt.id || opt.method) ? 'border-orange-500 bg-orange-50' : 'border-gray-300'
+                    className={`flex items-center gap-3 rounded-xl border px-4 py-3 cursor-pointer ${
+                      form.paymentMethod === (opt.id || opt.method) ? 'border-orange-dark bg-orange-light' : 'border-line'
                     }`}
                   >
                     <input
@@ -219,51 +225,51 @@ export default function CheckoutPage() {
                       checked={form.paymentMethod === (opt.id || opt.method)}
                       onChange={update('paymentMethod')}
                     />
-                    <span className="font-medium text-gray-800">{opt.label}</span>
+                    <span className="font-medium text-ink">{opt.label}</span>
                   </label>
                 ))}
               </div>
             </div>
 
             {form.paymentMethod !== 'cod' && selectedAccount && (
-              <div className="bg-yellow-50 border border-yellow-300 rounded-xl p-4 space-y-3">
-                <p className="text-sm text-gray-700">
-                  এই নম্বরে {selectedAccount.label} করুন: <span className="font-bold">{selectedAccount.receiveNumber}</span>
+              <div className="space-y-3 rounded-xl border border-mango-dark/40 bg-mango/20 p-4">
+                <p className="text-sm text-ink">
+                  {t.checkout.payToNumber.replace('{method}', t.checkout.paymentMethods[selectedAccount.method] || selectedAccount.label)} <span className="font-bold">{selectedAccount.receiveNumber}</span>
                 </p>
                 <div>
-                  <label className="block font-semibold text-gray-700 mb-1">ট্রানজেকশন আইডি *</label>
+                  <label className="mb-1 block font-semibold text-ink">{t.checkout.transactionId}</label>
                   <input type="text" value={form.transactionId} onChange={update('transactionId')} required className={inputClass} />
                 </div>
               </div>
             )}
 
-            <div className="border-t pt-4 space-y-2 text-gray-800">
+            <div className="space-y-2 border-t border-line pt-4 text-ink">
               <div className="flex justify-between">
-                <span>সাবটোটাল</span>
+                <span>{t.common.subtotal}</span>
                 <span>{formatTaka(subtotalCents)}</span>
               </div>
               <div className="flex justify-between">
-                <span>ডেলিভারি ফি</span>
+                <span>{t.common.deliveryFee}</span>
                 <span>{formatTaka(deliveryFeeCents)}</span>
               </div>
               <div className="flex justify-between">
-                <span>প্যাকেজিং ফি</span>
+                <span>{t.common.packagingFee}</span>
                 <span>{formatTaka(packagingFeeCents)}</span>
               </div>
-              <div className="flex justify-between text-lg font-bold pt-2 border-t">
-                <span>মোট</span>
-                <span className="text-orange-600">{formatTaka(totalCents)}</span>
+              <div className="flex justify-between border-t border-line pt-2 text-lg font-bold">
+                <span>{t.common.total}</span>
+                <span className="text-orange-dark">{formatTaka(totalCents)}</span>
               </div>
             </div>
 
-            {error && <p className="text-red-600 font-medium text-sm">{error}</p>}
+            {error && <p className="text-sm font-medium text-red-600">{error}</p>}
 
             <button
               type="submit"
               disabled={submitting}
-              className="w-full bg-green-600 hover:bg-green-700 active:scale-95 disabled:opacity-60 text-white py-4 rounded-full font-bold text-lg transition-all duration-200 shadow-lg"
+              className="w-full rounded-full bg-leaf py-4 text-lg font-semibold text-white transition-all duration-200 hover:bg-leaf-dark active:scale-95 disabled:opacity-60"
             >
-              {submitting ? 'অর্ডার হচ্ছে...' : 'অর্ডার নিশ্চিত করুন'}
+              {submitting ? t.checkout.submitting : t.checkout.submit}
             </button>
           </form>
         </div>

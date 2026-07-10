@@ -23,7 +23,7 @@ export default function AdminLoginPage() {
     const data = await res.json();
 
     if (!res.ok) {
-      setError(data.error || 'লগইন ব্যর্থ হয়েছে।');
+      setError(data.error || 'Login failed.');
       setSubmitting(false);
       return;
     }

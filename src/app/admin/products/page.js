@@ -3,8 +3,8 @@ import { getAllProducts } from '@/lib/products';
 import { formatTaka } from '@/lib/format';
 import DeleteProductButton from './DeleteProductButton';
 
-const CATEGORY_LABELS = { mango: 'আম', pickle: 'আচার', organic: 'অর্গানিক' };
-const QUALITY_LABELS = { premium: 'প্রিমিয়াম', standard: 'স্ট্যান্ডার্ড', economy: 'ইকোনমি' };
+const CATEGORY_LABELS = { mango: 'Mango', pickle: 'Pickle', organic: 'Organic' };
+const QUALITY_LABELS = { premium: 'Premium', standard: 'Standard', economy: 'Economy' };
 
 export default async function AdminProductsPage() {
   const products = await getAllProducts();
@@ -17,7 +17,7 @@ export default async function AdminProductsPage() {
           href="/admin/products/new"
           className="bg-orange-600 hover:bg-orange-700 text-white px-5 py-2.5 rounded-full font-semibold text-sm"
         >
-          + নতুন পণ্য
+          + New Product
         </Link>
       </div>
 
@@ -26,13 +26,13 @@ export default async function AdminProductsPage() {
           <table className="w-full text-sm">
             <thead className="bg-gray-100 text-left text-gray-600">
               <tr>
-                <th className="px-4 py-3">ছবি</th>
-                <th className="px-4 py-3">নাম</th>
-                <th className="px-4 py-3">ক্যাটাগরি</th>
-                <th className="px-4 py-3">মূল্য</th>
-                <th className="px-4 py-3">স্টক</th>
-                <th className="px-4 py-3">কোয়ালিটি</th>
-                <th className="px-4 py-3">সক্রিয়</th>
+                <th className="px-4 py-3">Image</th>
+                <th className="px-4 py-3">Name</th>
+                <th className="px-4 py-3">Category</th>
+                <th className="px-4 py-3">Price</th>
+                <th className="px-4 py-3">Stock</th>
+                <th className="px-4 py-3">Quality</th>
+                <th className="px-4 py-3">Active</th>
                 <th className="px-4 py-3">Actions</th>
               </tr>
             </thead>
@@ -50,9 +50,9 @@ export default async function AdminProductsPage() {
                   <td className="px-4 py-3 text-gray-800">{QUALITY_LABELS[p.quality] || p.quality}</td>
                   <td className="px-4 py-3">
                     {p.isActive ? (
-                      <span className="px-2 py-1 rounded-full text-xs font-semibold bg-green-100 text-green-800">সক্রিয়</span>
+                      <span className="px-2 py-1 rounded-full text-xs font-semibold bg-green-100 text-green-800">Active</span>
                     ) : (
-                      <span className="px-2 py-1 rounded-full text-xs font-semibold bg-gray-200 text-gray-700">নিষ্ক্রিয়</span>
+                      <span className="px-2 py-1 rounded-full text-xs font-semibold bg-gray-200 text-gray-700">Inactive</span>
                     )}
                   </td>
                   <td className="px-4 py-3">

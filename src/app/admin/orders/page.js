@@ -1,62 +1,64 @@
 import Link from 'next/link';
-import { getAllOrders } from '@/lib/orders';
-import { formatTaka } from '@/lib/format';
+import { getAllOrdersWithItems } from '@/lib/orders';
+import OrdersTable from './OrdersTable';
 
-const STATUS_COLORS = {
-  pending: 'bg-yellow-100 text-yellow-800',
-  confirmed: 'bg-blue-100 text-blue-800',
-  shipped: 'bg-purple-100 text-purple-800',
-  delivered: 'bg-green-100 text-green-800',
-  cancelled: 'bg-red-100 text-red-800',
-};
+const FILTERS = [
+  { id: 'pending', label: 'Pending' },
+  { id: 'confirmed', label: 'Confirmed' },
+  { id: 'shipped', label: 'Shipped' },
+  { id: 'delivered', label: 'Delivered' },
+  { id: 'cancelled', label: 'Cancelled' },
+  { id: 'all', label: 'All' },
+];
 
-export default async function AdminOrdersPage() {
-  const orders = await getAllOrders();
-  const sorted = [...orders].reverse();
+export default async function AdminOrdersPage({ searchParams }) {
+  const params = await searchParams;
+  const status = FILTERS.some((f) => f.id === params?.status) ? params.status : 'pending';
+
+  const allOrders = await getAllOrdersWithItems();
+  const sorted = [...allOrders].reverse();
+
+  const counts = { all: sorted.length };
+  for (const f of FILTERS) {
+    if (f.id === 'all') continue;
+    counts[f.id] = sorted.filter((o) => o.status === f.id).length;
+  }
+
+  const filtered = status === 'all' ? sorted : sorted.filter((o) => o.status === status);
 
   return (
     <div>
-      <h1 className="text-2xl font-bold text-gray-800 mb-6">Orders</h1>
-
-      <div className="bg-white rounded-xl shadow overflow-hidden">
-        <div className="overflow-x-auto">
-          <table className="w-full text-sm">
-            <thead className="bg-gray-100 text-left text-gray-600">
-              <tr>
-                <th className="px-4 py-3">Order #</th>
-                <th className="px-4 py-3">Customer</th>
-                <th className="px-4 py-3">Payment</th>
-                <th className="px-4 py-3">Total</th>
-                <th className="px-4 py-3">Status</th>
-              </tr>
-            </thead>
-            <tbody>
-              {sorted.map((order) => (
-                <tr key={order.id} className="border-t hover:bg-gray-50">
-                  <td className="px-4 py-3">
-                    <Link href={`/admin/orders/${order.id}`} className="text-orange-600 font-semibold hover:underline">
-                      {order.orderNumber}
-                    </Link>
-                  </td>
-                  <td className="px-4 py-3 text-gray-800">{order.customerName}<br /><span className="text-gray-500">{order.customerPhone}</span></td>
-                  <td className="px-4 py-3 uppercase text-gray-800">{order.paymentMethod}</td>
-                  <td className="px-4 py-3 font-semibold">{formatTaka(order.totalCents)}</td>
-                  <td className="px-4 py-3">
-                    <span className={`px-2 py-1 rounded-full text-xs font-semibold ${STATUS_COLORS[order.status] || ''}`}>
-                      {order.status}
-                    </span>
-                  </td>
-                </tr>
-              ))}
-              {sorted.length === 0 && (
-                <tr>
-                  <td colSpan={5} className="px-4 py-8 text-center text-gray-500">No orders yet.</td>
-                </tr>
-              )}
-            </tbody>
-          </table>
-        </div>
+      <div className="flex items-start justify-between gap-4 mb-2">
+        <h1 className="text-2xl font-bold text-gray-800">Orders</h1>
+        <Link
+          href={`/admin/orders/manifest?status=${status}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex shrink-0 items-center gap-2 rounded-full bg-gray-800 px-4 py-2 text-sm font-semibold text-white hover:bg-gray-900"
+        >
+          ⬇ Download PDF
+        </Link>
       </div>
+      <p className="text-gray-600 mb-6">
+        {counts.pending} pending &middot; {counts.confirmed} confirmed
+      </p>
+
+      <div className="flex flex-wrap gap-2 mb-6">
+        {FILTERS.map((f) => (
+          <Link
+            key={f.id}
+            href={`/admin/orders?status=${f.id}`}
+            className={`flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-semibold transition-colors ${
+              status === f.id ? 'bg-orange-600 text-white' : 'bg-white text-gray-700 hover:bg-orange-50 border border-gray-200'
+            }`}
+          >
+            {f.label}
+            <span className={`text-xs ${status === f.id ? 'text-orange-100' : 'text-gray-400'}`}>{counts[f.id]}</span>
+          </Link>
+        ))}
+      </div>
+
+      <OrdersTable orders={filtered} />
     </div>
   );
 }

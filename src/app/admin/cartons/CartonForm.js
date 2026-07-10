@@ -22,7 +22,7 @@ export default function CartonForm({ mode, carton }) {
     setError('');
 
     if (!capacityKg || Number(capacityKg) <= 0 || !priceTaka || Number(priceTaka) < 0) {
-      setError('সঠিক ধারণক্ষমতা ও মূল্য দিন।');
+      setError('Enter a valid capacity and price.');
       return;
     }
 
@@ -36,7 +36,7 @@ export default function CartonForm({ mode, carton }) {
 
     if (!res.ok) {
       const data = await res.json().catch(() => ({}));
-      setError(data.error || 'সমস্যা হয়েছে।');
+      setError(data.error || 'Something went wrong.');
       setSubmitting(false);
       return;
     }
@@ -48,23 +48,23 @@ export default function CartonForm({ mode, carton }) {
   return (
     <form onSubmit={handleSubmit} className="bg-white rounded-xl shadow p-6 space-y-5 max-w-md text-gray-900">
       <div>
-        <label className="block font-semibold text-gray-700 mb-1">ধারণক্ষমতা (কেজি) *</label>
+        <label className="block font-semibold text-gray-700 mb-1">Capacity (kg) *</label>
         <input type="number" min="1" value={capacityKg} onChange={(e) => setCapacityKg(e.target.value)} className={inputClass} />
       </div>
 
       <div>
-        <label className="block font-semibold text-gray-700 mb-1">মূল্য (৳) *</label>
+        <label className="block font-semibold text-gray-700 mb-1">Price (৳) *</label>
         <input type="number" min="0" step="0.01" value={priceTaka} onChange={(e) => setPriceTaka(e.target.value)} className={inputClass} />
       </div>
 
       <div>
-        <label className="block font-semibold text-gray-700 mb-1">সর্ট অর্ডার</label>
+        <label className="block font-semibold text-gray-700 mb-1">Sort Order</label>
         <input type="number" value={sortOrder} onChange={(e) => setSortOrder(e.target.value)} className={inputClass} />
       </div>
 
       <label className="flex items-center gap-2 font-semibold text-gray-700">
         <input type="checkbox" checked={isActive} onChange={(e) => setIsActive(e.target.checked)} />
-        সক্রিয়
+        Active
       </label>
 
       {error && <p className="text-red-600 font-medium text-sm">{error}</p>}
@@ -74,7 +74,7 @@ export default function CartonForm({ mode, carton }) {
         disabled={submitting}
         className="w-full bg-orange-600 hover:bg-orange-700 disabled:opacity-60 text-white py-3 rounded-full font-bold transition-all duration-200"
       >
-        {submitting ? 'সংরক্ষণ হচ্ছে...' : isEdit ? 'পরিবর্তন সংরক্ষণ করুন' : 'বক্স তৈরি করুন'}
+        {submitting ? 'Saving...' : isEdit ? 'Save Changes' : 'Create Carton'}
       </button>
     </form>
   );

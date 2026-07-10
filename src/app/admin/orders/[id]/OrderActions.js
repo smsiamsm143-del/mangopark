@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { WHATSAPP_PHONE_NUMBER } from '@/lib/constants';
+import { formatOrderItemLine } from '@/lib/format';
 
 const STATUSES = ['pending', 'confirmed', 'shipped', 'delivered', 'cancelled'];
 
@@ -24,7 +25,7 @@ export default function OrderActions({ order, items }) {
   };
 
   const handleShare = () => {
-    const lines = items.map((i) => `- ${i.productNameSnapshot} x${i.quantity}`).join('\n');
+    const lines = items.map((i) => `- ${formatOrderItemLine(i)}`).join('\n');
     const message =
       `অর্ডার ${order.orderNumber}\n` +
       `নাম: ${order.customerName}\n` +
@@ -73,7 +74,7 @@ export default function OrderActions({ order, items }) {
         onClick={handleShare}
         className="bg-green-600 hover:bg-green-700 text-white px-5 py-2.5 rounded-full font-semibold text-sm"
       >
-        📱 শেয়ার করুন
+        📱 Share
       </button>
     </div>
   );
