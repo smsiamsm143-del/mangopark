@@ -52,7 +52,7 @@ const OrganicProduct = ({ products = [] }) => {
                 <h3 className="flex min-h-10 items-center justify-center text-center text-sm font-semibold leading-tight text-ink md:min-h-12 md:text-base">
                   {product.nameBn}
                 </h3>
-                <p className="mt-1 text-center text-sm font-semibold text-orange-dark">
+                <p className="mt-1 text-center text-sm font-semibold text-orange-dark font-price">
                   {formatTaka(product.priceCents)} / {product.unitLabel}
                 </p>
 

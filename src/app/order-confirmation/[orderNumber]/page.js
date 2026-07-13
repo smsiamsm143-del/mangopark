@@ -37,24 +37,24 @@ export default async function OrderConfirmationPage({ params }) {
               {items.map((item) => (
                 <div key={item.id} className="flex justify-between text-ink-muted">
                   <span>{formatOrderItemLine(item)}</span>
-                  <span className="font-medium text-ink">{formatTaka(item.lineTotalCents)}</span>
+                  <span className="font-medium text-ink font-price">{formatTaka(item.lineTotalCents)}</span>
                 </div>
               ))}
               <div className="flex justify-between text-ink-muted">
                 <span>{t.common.subtotal}</span>
-                <span className="font-medium text-ink">{formatTaka(order.subtotalCents)}</span>
+                <span className="font-medium text-ink font-price">{formatTaka(order.subtotalCents)}</span>
               </div>
               <div className="flex justify-between text-ink-muted">
                 <span>{t.common.deliveryFee}</span>
-                <span className="font-medium text-ink">{formatTaka(order.deliveryFeeCents)}</span>
+                <span className="font-medium text-ink font-price">{formatTaka(order.deliveryFeeCents)}</span>
               </div>
               <div className="flex justify-between text-ink-muted">
                 <span>{t.common.packagingFee}</span>
-                <span className="font-medium text-ink">{formatTaka(order.packagingFeeCents)}</span>
+                <span className="font-medium text-ink font-price">{formatTaka(order.packagingFeeCents)}</span>
               </div>
               <div className="flex justify-between border-t border-line pt-2 text-lg font-bold text-ink">
                 <span>{t.common.total}</span>
-                <span className="text-orange-dark">{formatTaka(order.totalCents)}</span>
+                <span className="text-orange-dark font-price">{formatTaka(order.totalCents)}</span>
               </div>
             </div>
 

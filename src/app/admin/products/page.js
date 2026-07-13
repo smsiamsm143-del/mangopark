@@ -45,7 +45,7 @@ export default async function AdminProductsPage() {
                   </td>
                   <td className="px-4 py-3 text-gray-800 font-medium">{p.nameBn}</td>
                   <td className="px-4 py-3 text-gray-800">{CATEGORY_LABELS[p.category] || p.category}</td>
-                  <td className="px-4 py-3 text-gray-800 font-semibold">{formatTaka(p.priceCents)}</td>
+                  <td className="px-4 py-3 text-gray-800 font-semibold font-price">{formatTaka(p.priceCents)}</td>
                   <td className="px-4 py-3 text-gray-800">{p.stockQty}</td>
                   <td className="px-4 py-3 text-gray-800">{QUALITY_LABELS[p.quality] || p.quality}</td>
                   <td className="px-4 py-3">

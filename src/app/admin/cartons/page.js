@@ -32,7 +32,7 @@ export default async function AdminCartonsPage() {
             {cartons.map((c) => (
               <tr key={c.id} className="border-t hover:bg-gray-50">
                 <td className="px-4 py-3 text-gray-800 font-medium">{c.capacityKg} kg</td>
-                <td className="px-4 py-3 text-gray-800 font-semibold">{formatTaka(c.priceCents)}</td>
+                <td className="px-4 py-3 text-gray-800 font-semibold font-price">{formatTaka(c.priceCents)}</td>
                 <td className="px-4 py-3">
                   {c.isActive ? (
                     <span className="px-2 py-1 rounded-full text-xs font-semibold bg-green-100 text-green-800">Active</span>

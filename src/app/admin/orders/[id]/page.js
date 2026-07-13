@@ -31,26 +31,26 @@ export default async function AdminOrderDetailPage({ params }) {
             {items.map((item) => (
               <div key={item.id} className="flex justify-between text-sm">
                 <span>{formatOrderItemLine(item)}</span>
-                <span className="font-semibold">{formatTaka(item.lineTotalCents)}</span>
+                <span className="font-semibold font-price">{formatTaka(item.lineTotalCents)}</span>
               </div>
             ))}
           </div>
           <div className="space-y-1 border-t pt-2">
             <div className="flex justify-between text-sm">
               <span>Subtotal</span>
-              <span>{formatTaka(order.subtotalCents)}</span>
+              <span className="font-price">{formatTaka(order.subtotalCents)}</span>
             </div>
             <div className="flex justify-between text-sm">
               <span>Delivery Fee</span>
-              <span>{formatTaka(order.deliveryFeeCents)}</span>
+              <span className="font-price">{formatTaka(order.deliveryFeeCents)}</span>
             </div>
             <div className="flex justify-between text-sm">
               <span>Packaging Fee</span>
-              <span>{formatTaka(order.packagingFeeCents)}</span>
+              <span className="font-price">{formatTaka(order.packagingFeeCents)}</span>
             </div>
             <div className="flex justify-between font-bold pt-1">
               <span>Total</span>
-              <span className="text-orange-600">{formatTaka(order.totalCents)}</span>
+              <span className="text-orange-600 font-price">{formatTaka(order.totalCents)}</span>
             </div>
           </div>
         </div>

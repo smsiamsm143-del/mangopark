@@ -1,4 +1,4 @@
-import { Noto_Serif_Bengali, Noto_Serif, Hind_Siliguri } from "next/font/google";
+import { Noto_Serif_Bengali, Noto_Serif, Hind_Siliguri, Tiro_Bangla } from "next/font/google";
 import "./globals.css";
 import MobileBottomNavbar from "./components/MobileBottomNavbar";
 import CartToast from "./components/CartToast";
@@ -25,6 +25,13 @@ const displayFontEn = Noto_Serif({
   variable: "--font-noto-serif-en",
   subsets: ["latin"],
   weight: ["500", "600", "700"],
+  display: "swap",
+});
+
+const priceFont = Tiro_Bangla({
+  variable: "--font-price",
+  subsets: ["bengali"],
+  weight: ["400"],
   display: "swap",
 });
 
@@ -64,7 +71,7 @@ export default async function RootLayout({ children }) {
   return (
     <html lang={locale}>
       <body
-        className={`${bodyFont.variable} ${displayFontBn.variable} ${displayFontEn.variable} antialiased`}
+        className={`${bodyFont.variable} ${displayFontBn.variable} ${displayFontEn.variable} ${priceFont.variable} antialiased`}
       >
         <LocaleProvider locale={locale}>
           <CartProvider>

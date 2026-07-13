@@ -29,7 +29,7 @@ export default async function AdminDashboardPage() {
         ))}
         <div className="bg-white rounded-xl shadow p-4">
           <p className="text-sm text-gray-500">Today&apos;s Revenue</p>
-          <p className="text-2xl font-bold text-orange-600">{formatTaka(todayTotal)}</p>
+          <p className="text-2xl font-bold text-orange-600 font-price">{formatTaka(todayTotal)}</p>
         </div>
       </div>
     </div>

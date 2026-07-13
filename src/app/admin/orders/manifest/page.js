@@ -34,7 +34,7 @@ export default async function OrdersManifestPage({ searchParams }) {
       <div className="mb-6">
         <h1 className="text-xl font-bold">Mango Park — Courier Manifest</h1>
         <p className="text-sm text-gray-600">
-          Status: {STATUS_LABELS[status]} &middot; Generated: {new Date().toLocaleString('en-GB')} &middot; {filtered.length} orders &middot; COD total: {formatTaka(codTotal)}
+          Status: {STATUS_LABELS[status]} &middot; Generated: {new Date().toLocaleString('en-GB')} &middot; {filtered.length} orders &middot; COD total: <span className="font-price">{formatTaka(codTotal)}</span>
         </p>
       </div>
 
@@ -68,7 +68,7 @@ export default async function OrdersManifestPage({ searchParams }) {
               </td>
               <td className="py-2 pr-2">{order.orderNumber}</td>
               <td className="py-2 pr-2 uppercase">{order.paymentMethod}</td>
-              <td className="py-2 pr-2 text-right font-semibold">
+              <td className="py-2 pr-2 text-right font-semibold font-price">
                 {order.paymentMethod === 'cod' ? formatTaka(order.totalCents) : '—'}
               </td>
             </tr>

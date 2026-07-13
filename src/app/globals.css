@@ -55,6 +55,7 @@
 
   --font-display: var(--font-display);
   --font-body: var(--font-body);
+  --font-price: var(--font-price), var(--font-body), ui-sans-serif, system-ui, sans-serif;
 }
 
 body {

@@ -197,7 +197,7 @@ export default function CheckoutPage() {
                       />
                       <span className="font-medium text-ink">{opt.label}</span>
                     </span>
-                    <span className="text-sm font-semibold text-ink-muted">
+                    <span className="text-sm font-semibold text-ink-muted font-price">
                       {allFreeDelivery ? t.common.free : formatTaka(opt.feeCents)}
                     </span>
                   </label>
@@ -246,19 +246,19 @@ export default function CheckoutPage() {
             <div className="space-y-2 border-t border-line pt-4 text-ink">
               <div className="flex justify-between">
                 <span>{t.common.subtotal}</span>
-                <span>{formatTaka(subtotalCents)}</span>
+                <span className="font-price">{formatTaka(subtotalCents)}</span>
               </div>
               <div className="flex justify-between">
                 <span>{t.common.deliveryFee}</span>
-                <span>{formatTaka(deliveryFeeCents)}</span>
+                <span className="font-price">{formatTaka(deliveryFeeCents)}</span>
               </div>
               <div className="flex justify-between">
                 <span>{t.common.packagingFee}</span>
-                <span>{formatTaka(packagingFeeCents)}</span>
+                <span className="font-price">{formatTaka(packagingFeeCents)}</span>
               </div>
               <div className="flex justify-between border-t border-line pt-2 text-lg font-bold">
                 <span>{t.common.total}</span>
-                <span className="text-orange-dark">{formatTaka(totalCents)}</span>
+                <span className="text-orange-dark font-price">{formatTaka(totalCents)}</span>
               </div>
             </div>
 

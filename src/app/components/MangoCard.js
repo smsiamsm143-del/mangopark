@@ -37,7 +37,7 @@ const MangoCard = ({ products = [] }) => {
 
               <div className="p-3 md:p-4">
                 <h3 className="text-center text-sm font-semibold leading-tight text-ink md:text-base">{mango.nameBn}</h3>
-                <p className="mt-1 text-center text-sm font-semibold text-orange-dark">
+                <p className="mt-1 text-center text-sm font-semibold text-orange-dark font-price">
                   {formatTaka(mango.priceCents)} / {mango.unitLabel}
                 </p>
 

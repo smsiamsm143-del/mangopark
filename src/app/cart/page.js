@@ -41,7 +41,7 @@ export default function CartPage() {
 
                     <div className="min-w-0 flex-1">
                       <h3 className="truncate font-semibold text-ink">{item.nameBn}</h3>
-                      <p className="font-semibold text-orange-dark">
+                      <p className="font-semibold text-orange-dark font-price">
                         {formatTaka(item.priceCents)} / {item.unitLabel}
                       </p>
 
@@ -70,7 +70,7 @@ export default function CartPage() {
                       </div>
                     </div>
 
-                    <div className="whitespace-nowrap font-semibold text-ink">
+                    <div className="whitespace-nowrap font-semibold text-ink font-price">
                       {formatTaka(item.priceCents * item.quantity)}
                     </div>
                   </div>
@@ -80,7 +80,7 @@ export default function CartPage() {
               {/* Desktop subtotal + checkout */}
               <div className="mt-6 hidden items-center justify-between rounded-2xl border border-line bg-surface p-6 md:flex">
                 <span className="text-lg font-semibold text-ink">{t.common.subtotal}</span>
-                <span className="text-xl font-bold text-orange-dark">{formatTaka(subtotalCents)}</span>
+                <span className="text-xl font-bold text-orange-dark font-price">{formatTaka(subtotalCents)}</span>
               </div>
               <Link
                 href="/checkout"
@@ -98,7 +98,7 @@ export default function CartPage() {
         <div className="fixed bottom-16 left-0 right-0 z-sticky flex items-center justify-between gap-4 border-t border-line bg-surface px-4 py-3 md:hidden">
           <div>
             <p className="text-xs text-ink-muted">{t.common.subtotal}</p>
-            <p className="text-lg font-bold text-orange-dark">{formatTaka(subtotalCents)}</p>
+            <p className="text-lg font-bold text-orange-dark font-price">{formatTaka(subtotalCents)}</p>
           </div>
           <Link
             href="/checkout"

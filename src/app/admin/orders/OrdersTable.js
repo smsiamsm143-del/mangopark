@@ -76,7 +76,7 @@ export default function OrdersTable({ orders }) {
                   ))}
                 </td>
                 <td className="px-4 py-3 uppercase text-gray-800">{order.paymentMethod}</td>
-                <td className="px-4 py-3 font-semibold text-gray-900">{formatTaka(order.totalCents)}</td>
+                <td className="px-4 py-3 font-semibold text-gray-900 font-price">{formatTaka(order.totalCents)}</td>
                 <td className="px-4 py-3" onClick={(e) => e.stopPropagation()}>
                   <select
                     value={order.status}
